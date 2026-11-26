@@ -78,20 +78,20 @@ The live UI shows a prediction for an uploaded image. That single-image confiden
 
 ```mermaid
 flowchart LR
-    A[Upload chest X-ray<br/>PNG / JPG / JPEG] --> B[Basic image checks<br/>size, grayscale & contrast heuristics]
-    B -->|Rejected| X[Explain invalid / non-radiograph input]
-    B -->|Accepted| C[Preprocess<br/>RGB → 224 x 224 → normalize]
-    C --> D[DenseNet121<br/>binary classifier]
-    D --> E[Hernia / Normal probabilities]
-    E --> F{Maximum confidence<br/>at least 78%?}
-    F -->|No| G[Ambiguous / Borderline<br/>no Grad-CAM]
-    F -->|Yes| Y{Predicted class?}
-    Y -->|Hernia| H[Grad-CAM on denseblock4<br/>denselayer16.conv2]
-    Y -->|Normal| I[Normal result<br/>no Grad-CAM]
-    G --> J[Optional Gemini technical explanation]
+    A["Upload chest X-ray<br/>PNG / JPG / JPEG"] --> B["Basic image checks<br/>size, grayscale & contrast heuristics"]
+    B -->|Rejected| X["Explain invalid / non-radiograph input"]
+    B -->|Accepted| C["Preprocess<br/>RGB → 224 x 224 → normalize"]
+    C --> D["DenseNet121<br/>binary classifier"]
+    D --> E["Hernia / Normal probabilities"]
+    E --> F{"Maximum confidence<br/>at least 78%?"}
+    F -->|No| G["Ambiguous / Borderline<br/>no Grad-CAM"]
+    F -->|Yes| Y{"Predicted class?"}
+    Y -->|Hernia| H["Grad-CAM on denseblock4<br/>denselayer16.conv2"]
+    Y -->|Normal| I["Normal result<br/>no Grad-CAM"]
+    G --> J["Optional Gemini technical explanation"]
     H --> J
     I --> J
-    J --> K[Downloadable research report]
+    J --> K["Downloadable research report"]
 ```
 
 ## Dataset and preprocessing
